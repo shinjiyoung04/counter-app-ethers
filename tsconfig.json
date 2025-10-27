@@ -1,34 +1,60 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    /* ✅ BigInt(0n), async/await 등 최신 문법 지원 */
+    "target": "ES2020",
+
+    /* ✅ 최신 브라우저 + ES2020 기능 라이브러리 사용 */
+    "lib": ["dom", "dom.iterable", "es2020"],
+
+    /* ✅ JS 파일도 허용 (Next.js 기본) */
     "allowJs": true,
+
+    /* ✅ 타입 검사 관련 */
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+
+    /* ✅ import/export 호환 */
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
+
+    /* ✅ Counter.json 가져올 수 있도록 설정 */
     "resolveJsonModule": true,
+
+    /* ✅ isolatedModules 에러 방지 */
     "isolatedModules": true,
+
+    /* ✅ JSX 지원 (React) */
     "jsx": "react-jsx",
     "incremental": true,
+
+    /* ✅ Next.js 전용 플러그인 */
     "plugins": [
       {
         "name": "next"
       }
     ],
+
+    /* ✅ 🔥 절대 경로 기준 추가 */
+    "baseUrl": ".",
+
+    /* ✅ @/ 경로 단축 import */
     "paths": {
       "@/*": ["./*"]
     }
   },
+
+  /* ✅ 프로젝트 내 포함할 파일 경로 */
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    ".next\\dev/types/**/*.ts"
   ],
+
+  /* ✅ node_modules는 검사 제외 */
   "exclude": ["node_modules"]
 }
